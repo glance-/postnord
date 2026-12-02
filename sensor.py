@@ -83,7 +83,7 @@ async def async_setup_platform(hass, config, async_add_entities, discovery_info=
 
         registrations.append(package_id)
 
-        await hass.async_add_job(save_json, json_path, registrations)
+        await hass.async_add_executor_job(save_json, json_path, registrations)
 
         return await component.async_add_entities([
             PostnordSensor(hass, package_id, api_key)])
@@ -101,7 +101,7 @@ async def async_setup_platform(hass, config, async_add_entities, discovery_info=
 
         registrations.remove(package_id)
 
-        await hass.async_add_job(save_json, json_path, registrations)
+        await hass.async_add_executor_job(save_json, json_path, registrations)
 
         entity_id = ENTITY_ID_FORMAT.format(package_id.lower())
 
